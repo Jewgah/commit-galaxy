@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commit Galaxy - Jordan Perez</title>
+  <meta name="description" content="Every commit since 2019 as a galaxy that forms in front of you. One planet per repository, one shooting star per commit.">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #03040a; color: #e8ecff; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+    canvas { display: block; }
+    .hud { position: fixed; left: 24px; top: 20px; pointer-events: none; text-shadow: 0 0 12px #000; }
+    .hud h1 { margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .7; font-weight: 600; }
+    .hud .date { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .hud .stats { opacity: .75; font-variant-numeric: tabular-nums; }
+    .bar { position: fixed; left: 24px; right: 24px; bottom: 20px; display: flex; gap: 12px; align-items: center; }
+    .bar button { background: #ffffff14; color: inherit; border: 1px solid #ffffff2a; border-radius: 999px; padding: 7px 16px; font: inherit; cursor: pointer; }
+    .bar button:hover, .bar button:focus-visible { background: #ffffff26; outline: none; }
+    .bar input { flex: 1; accent-color: #8fb4ff; }
+    .note { position: fixed; right: 24px; top: 20px; max-width: 300px; text-align: right; opacity: .55; font-size: 12px; }
+    #tip { position: fixed; pointer-events: none; background: #0b0f20e6; border: 1px solid #ffffff22; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: none; white-space: nowrap; }
+    #tip b { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <h1>Commit Galaxy</h1>
+    <div class="date" id="date">-</div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="note">One planet per repository, one shooting star per commit. Private repositories are counted but stay anonymous.</div>
+  <div class="bar">
+    <button id="play" aria-label="Pause">Pause</button>
+    <button id="replay">Replay</button>
+    <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Timeline">
+  </div>
+  <div id="tip" role="tooltip"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
